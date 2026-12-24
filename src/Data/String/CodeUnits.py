@@ -29,9 +29,9 @@ def _from_units(units):
 
 
 def _utf16_len(s):
-    if _is_bmp(s):
+    if s.isascii():
         return len(s)
-    return len(s.encode("utf-16-le", "surrogatepass")) // 2
+    return len(s.encode("utf-16-le", "surrogatepass")) >> 1
 
 
 def fromCharArray(a):
@@ -82,7 +82,7 @@ def length(s):
 
 def countPrefix(p):
     def _go(s):
-        units = s if _is_bmp(s) else _to_units(s)
+        units = s if s.isascii() or _is_bmp(s) else _to_units(s)
         i = 0
         n = len(units)
         while i < n and p(units[i]):
