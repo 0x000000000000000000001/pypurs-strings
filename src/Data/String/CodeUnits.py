@@ -1,6 +1,6 @@
 # pypurs: raw
 def _is_bmp(s):
-    return not s or max(s) <= "\uffff"
+    return s.isascii() or max(s) <= "\uffff"
 
 
 def _to_units(s):
